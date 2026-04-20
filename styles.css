@@ -1,0 +1,73 @@
+/* Peppermint @-self twin callout */
+.callout[data-callout="twin"] {
+	--callout-color: 120, 190, 130;
+	--callout-icon: "lucide-mint";
+}
+
+.callout[data-callout="twin"] .callout-title {
+	font-weight: 600;
+	letter-spacing: 0.01em;
+}
+
+.callout[data-callout="twin"] .callout-content {
+	opacity: 0.92;
+}
+
+/* Suggestion popup for the @-self autocomplete */
+.peppermint-suggestion {
+	display: flex;
+	flex-direction: column;
+	padding: 6px 10px;
+	line-height: 1.25;
+}
+
+.peppermint-suggestion-name {
+	font-weight: 600;
+}
+
+.peppermint-suggestion-hint {
+	font-size: 0.85em;
+	opacity: 0.7;
+}
+
+/* Status bar item — icon + last-sync label */
+.peppermint-status-bar {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	cursor: pointer;
+}
+
+.peppermint-status-bar[data-state="syncing"] .peppermint-status-icon {
+	animation: peppermint-spin 1.2s linear infinite;
+}
+
+.peppermint-status-bar[data-state="error"] .peppermint-status-icon,
+.peppermint-status-bar[data-state="offline"] .peppermint-status-icon {
+	color: var(--text-error, #e55);
+}
+
+.peppermint-status-bar[data-state="rate-limited"] .peppermint-status-icon {
+	color: var(--text-warning, #d90);
+}
+
+@keyframes peppermint-spin {
+	from { transform: rotate(0deg); }
+	to   { transform: rotate(360deg); }
+}
+
+/* API-key verification status under the input */
+.peppermint-key-status {
+	font-size: 0.85em;
+	margin: 0 0 0.75em;
+	min-height: 1em;
+	opacity: 0.85;
+}
+
+.peppermint-key-status--ok {
+	color: var(--text-success, #2a9d4a);
+}
+
+.peppermint-key-status--error {
+	color: var(--text-error, #e55);
+}

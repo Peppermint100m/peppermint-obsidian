@@ -1,0 +1,10 @@
+{
+	"id": "peppermint",
+	"name": "Peppermint",
+	"version": "1.0.0",
+	"minAppVersion": "0.15.0",
+	"description": "Sync your vault with Peppermint — bidirectional memory sync plus your @-self twin inline.",
+	"author": "Peppermint",
+	"authorUrl": "https://peppermint.com",
+	"isDesktopOnly": false
+}
