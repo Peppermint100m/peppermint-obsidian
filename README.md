@@ -1,6 +1,14 @@
-# Peppermint for Obsidian
+<p align="center">
+  <img src="assets/peppermint-logo.png" width="96" alt="Peppermint logo">
+</p>
 
-Sync your vault with [Peppermint](https://peppermint.com) — bidirectional memory sync plus your `@-self` twin inline in the editor.
+<h1 align="center">Peppermint for Obsidian</h1>
+
+<p align="center">
+Sync your vault with <a href="https://peppermint.com">Peppermint</a> — bidirectional memory sync plus your <code>@-self</code> twin inline in the editor.
+</p>
+
+---
 
 Peppermint is an AI memory assistant. This plugin makes your Obsidian vault a first-class source and surface for those memories:
 
