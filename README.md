@@ -43,8 +43,6 @@ Peppermint is an AI memory assistant. This plugin makes your Obsidian vault a fi
 3. The key is verified automatically — a `✓ Connected` badge appears when it checks out. Your display name is pre-filled from your Peppermint profile.
 4. That's it. The plugin starts syncing on its default intervals (every 5 min).
 
-<!-- Screenshot: settings tab showing connected state -->
-
 ### Commands
 
 - **Peppermint: Sync vault to Peppermint now** — manual pull (vault → Peppermint).
@@ -88,8 +86,6 @@ Type `@` followed by your display name in any note:
 1. The suggestion popup appears with your own name (and **only** your own name — the plugin will never surface teammates, by design).
 2. Press **Tab** or **Enter** — your partial `@abd` expands to the full `@Abdullah` in place, and a `[!twin] Your twin` callout lands on a new block below.
 3. The callout contains your twin's synthesized answer, grounded in your memories, facts, and daily summaries. Footer shows `sourced from N memories • confidence 0.XX • last Xh ago`.
-
-<!-- Screenshot: @-self callout in a note -->
 
 ### Status bar
 
