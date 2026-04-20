@@ -1,7 +1,7 @@
 /* Peppermint @-self twin callout */
 .callout[data-callout="twin"] {
 	--callout-color: 120, 190, 130;
-	--callout-icon: "lucide-mint";
+	--callout-icon: lucide-sparkles;
 }
 
 .callout[data-callout="twin"] .callout-title {
