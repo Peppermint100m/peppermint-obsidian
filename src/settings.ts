@@ -29,7 +29,7 @@ export const CURATION_POLICY = {
 } as const;
 
 export const DEFAULT_SETTINGS: PluginSettings = {
-	apiUrl: "https://dev-api.peppermint.com",
+	apiUrl: "https://api.peppermint.com",
 	apiKey: "",
 	vaultName: "",
 	sourceFolders: [],
@@ -63,12 +63,12 @@ export class PeppermintSettingTab extends PluginSettingTab {
 
 		new Setting(containerEl)
 			.setName("Peppermint API URL")
-			.setDesc("Default is staging. Change only if pointing at another environment.")
+			.setDesc("Defaults to production. Only change if you're pointing at staging (dev-api.peppermint.com) or another environment.")
 			.addText(text => text
-				.setPlaceholder("https://dev-api.peppermint.com")
+				.setPlaceholder("https://api.peppermint.com")
 				.setValue(this.plugin.settings.apiUrl)
 				.onChange(async (value) => {
-					this.plugin.settings.apiUrl = value.trim() || "https://dev-api.peppermint.com";
+					this.plugin.settings.apiUrl = value.trim() || "https://api.peppermint.com";
 					await this.plugin.saveSettings();
 				}));
 

@@ -102,7 +102,7 @@ Click to open Peppermint settings.
 
 | Setting | Default | Notes |
 | --- | --- | --- |
-| Peppermint API URL | `https://dev-api.peppermint.com` | Staging. Change only if your account lives elsewhere. |
+| Peppermint API URL | `https://api.peppermint.com` | Production. Change only if you're on staging or another environment. |
 | API key | *(empty)* | Auto-verified on change. |
 | Enable pull | on | Vault → Peppermint. |
 | Source folders | *(empty = whole vault)* | Comma-separated. `.obsidian/` and the push target are always excluded. |
