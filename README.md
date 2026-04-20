@@ -39,7 +39,7 @@ Peppermint is an AI memory assistant. This plugin makes your Obsidian vault a fi
 ## Setup
 
 1. Open **Settings → Peppermint**.
-2. Paste your Peppermint API key (starts with `pep_`). Generate one in the Peppermint macOS app under **Settings → Integrations**.
+2. Paste your Peppermint API key (starts with `pep_`). Generate one in the Peppermint macOS app under **Integrations**.
 3. The key is verified automatically — a `✓ Connected` badge appears when it checks out. Your display name is pre-filled from your Peppermint profile.
 4. That's it. The plugin starts syncing on its default intervals (every 5 min).
 
