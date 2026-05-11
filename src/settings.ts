@@ -72,6 +72,11 @@ export class PeppermintSettingTab extends PluginSettingTab {
 					await this.plugin.saveSettings();
 				}));
 
+		containerEl.createEl("p", {
+			text: "Using Peppermint local mode? Paste the local server URL from the Peppermint app\u2019s Integrations settings and leave API Key empty.",
+			cls: "setting-item-description",
+		});
+
 		const keyStatusEl = containerEl.createDiv({cls: "peppermint-key-status"});
 		// Ref for the display-name input so we can refresh its placeholder
 		// after /user/me comes back (testConnection populates fetchedDisplayName).

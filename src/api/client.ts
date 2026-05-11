@@ -175,10 +175,14 @@ export class PeppermintClient {
 		return base + path;
 	}
 
+	private get isLocal(): boolean {
+		return this.config.baseUrl.includes("localhost") || this.config.baseUrl.includes("127.0.0.1");
+	}
+
 	private async request<T>(params: RequestUrlParam): Promise<T> {
 		const headers = {
 			...(params.headers ?? {}),
-			Authorization: `Bearer ${this.config.apiKey}`,
+			...(this.isLocal ? {} : {Authorization: `Bearer ${this.config.apiKey}`}),
 		};
 
 		let attempt = 0;
@@ -192,7 +196,11 @@ export class PeppermintClient {
 					return res.json as T;
 				}
 				if (res.status === 401) {
-					throw new AuthError(readErrorMessage(res.text) ?? "API key invalid or expired");
+					throw new AuthError(
+						this.isLocal
+							? "Local server rejected the request. Make sure the Peppermint app is running."
+							: readErrorMessage(res.text) ?? "API key invalid or expired",
+					);
 				}
 				if (res.status === 429) {
 					const retryAfter = parseRetryAfter(res.headers) ?? backoffSeconds(attempt);

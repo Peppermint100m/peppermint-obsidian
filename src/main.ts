@@ -53,7 +53,7 @@ export default class PeppermintPlugin extends Plugin {
 
 		this.registerEditorSuggest(new SelfTwinSuggest(this.app, {
 			getDisplayName: () => this.getEffectiveDisplayName(),
-			isEnabled: () => this.settings.enableTwin && !!this.settings.apiKey,
+			isEnabled: () => this.settings.enableTwin && (this.isLocal || !!this.settings.apiKey),
 			onSelect: (ctx) => this.handleTwinSelect(ctx.editor, ctx.triggerStart, ctx.context, ctx.displayName),
 		}));
 
@@ -94,7 +94,7 @@ export default class PeppermintPlugin extends Plugin {
 
 		// Fire-and-forget profile fetch on load so the @-self autocomplete
 		// knows the user's name even before they open the settings tab.
-		if (this.settings.apiKey) void this.testConnection();
+		if (this.settings.apiKey || this.isLocal) void this.testConnection();
 
 		// Evaluate the nudge on load and once a day thereafter.
 		this.nudge.check();
@@ -172,11 +172,15 @@ export default class PeppermintPlugin extends Plugin {
 		this.scheduleEventPull();
 	}
 
+	private get isLocal(): boolean {
+		return this.settings.apiUrl.includes("localhost") || this.settings.apiUrl.includes("127.0.0.1");
+	}
+
 	private async triggerPull(opts: {force: boolean}): Promise<PullResult> {
 		const empty: PullResult = {scanned: 0, submitted: 0, imported: 0, skipped: 0, errors: []};
 		if (this.pullInFlight) return empty;
 		if (!this.settings.enablePull) return empty;
-		if (!this.settings.apiKey) {
+		if (!this.isLocal && !this.settings.apiKey) {
 			new Notice("Peppermint: set your API key in settings to enable sync");
 			return empty;
 		}
@@ -203,7 +207,7 @@ export default class PeppermintPlugin extends Plugin {
 		const empty: PushResult = {fetched: 0, written: 0, appended: 0, skipped: 0, errors: []};
 		if (this.pushInFlight) return empty;
 		if (!this.settings.enablePush) return empty;
-		if (!this.settings.apiKey) {
+		if (!this.isLocal && !this.settings.apiKey) {
 			new Notice("Peppermint: set your API key in settings to enable sync");
 			return empty;
 		}
@@ -236,7 +240,7 @@ export default class PeppermintPlugin extends Plugin {
 		context: string,
 		_displayName: string,
 	): Promise<void> {
-		if (!this.settings.apiKey) {
+		if (!this.isLocal && !this.settings.apiKey) {
 			new Notice("Peppermint: set your API key to use the twin");
 			return;
 		}
