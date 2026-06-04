@@ -89,6 +89,7 @@ export interface MeResponse {
 export interface ClientConfig {
 	baseUrl: string;
 	apiKey: string;
+	clientVersion?: string;
 }
 
 const MAX_RETRIES = 5;
@@ -180,10 +181,13 @@ export class PeppermintClient {
 	}
 
 	private async request<T>(params: RequestUrlParam): Promise<T> {
-		const headers = {
-			...(params.headers ?? {}),
-			...(this.isLocal ? {} : {Authorization: `Bearer ${this.config.apiKey}`}),
-		};
+		const headers: Record<string, string> = {...(params.headers ?? {})};
+		if (this.config.clientVersion) {
+			headers["X-Peppermint-Client"] = `obsidian-plugin/${this.config.clientVersion}`;
+		}
+		if (!this.isLocal) {
+			headers["Authorization"] = `Bearer ${this.config.apiKey}`;
+		}
 
 		let attempt = 0;
 		// Retry on network errors, 429s (with Retry-After honored), and 5xx.

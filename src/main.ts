@@ -34,7 +34,11 @@ export default class PeppermintPlugin extends Plugin {
 	async onload() {
 		await this.loadSettings();
 
-		this.client = new PeppermintClient({baseUrl: this.settings.apiUrl, apiKey: this.settings.apiKey});
+		this.client = new PeppermintClient({
+			baseUrl: this.settings.apiUrl,
+			apiKey: this.settings.apiKey,
+			clientVersion: this.manifest.version,
+		});
 		this.state = new StateStore(this);
 
 		const reporter = (phase: SyncPhase, update: Partial<PhaseStatus>) => this.report(phase, update);
@@ -118,7 +122,11 @@ export default class PeppermintPlugin extends Plugin {
 
 	async saveSettings() {
 		await this.saveData(this.settings);
-		this.client.updateConfig({baseUrl: this.settings.apiUrl, apiKey: this.settings.apiKey});
+		this.client.updateConfig({
+			baseUrl: this.settings.apiUrl,
+			apiKey: this.settings.apiKey,
+			clientVersion: this.manifest.version,
+		});
 		this.restartPullInterval();
 		this.restartPushInterval();
 	}
@@ -132,6 +140,14 @@ export default class PeppermintPlugin extends Plugin {
 		if (!this.settings.displayName.trim() && this.fetchedDisplayName) {
 			this.settings.displayName = this.fetchedDisplayName;
 			await this.saveData(this.settings);
+		}
+		// Register the plugin as a connected integration so the backend can
+		// surface a connected state and emit `integration_connected` to PostHog.
+		// Best-effort: never block test-connection on this.
+		try {
+			await this.client.connectApiKey();
+		} catch {
+			// Older backends without the endpoint will 404; ignore.
 		}
 	}
 
